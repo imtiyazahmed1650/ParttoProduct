@@ -1,6 +1,21 @@
-# Salesforce DX Project: Next Steps
+# Salesforce Part-to-Product Sync Service
 
-Now that you’ve created a Salesforce DX project, what’s next? Here are some documentation resources to get you started.
+This project is a daily automated service that synchronizes custom `Part` records with standard `Product` records in Salesforce.
+
+It runs every day at 6 AM GMT to find active `Part` records that aren't linked to a `Product`. If a matching `Product` exists, it links them; otherwise, it creates a new `Product` and then establishes the link.
+
+### Core Features
+* **Daily Automated Sync:** Runs a batch job every day at 6 AM GMT.
+* **Smart Record Matching:** Finds or creates `Product` records based on `Part` name and number.
+* **Permission-Based:** Can only be run by System Admins or users with the `CQ Product Admin` permission set.
+
+### How to Run
+1.  **Deploy:** Deploy the source code to a Salesforce org.
+2.  **Assign Permissions:** Assign the `CQ Product Admin` permission set to your user.
+3.  **Schedule Job:** Use the Developer Console to execute this one-time script:
+    ```apex
+    ScheduledPartProductSync.scheduleMe();
+    ```
 
 ## How Do You Plan to Deploy Your Changes?
 
